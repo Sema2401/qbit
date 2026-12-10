@@ -37,7 +37,7 @@ function DroppableQubit({ id, position }: {id: string, position: [number, number
     );
 }
 
-function Qubit({ position, color, probability, phaseAngle }: {position: [number, number, number], color: string, probability: number, phaseAngle: number}) {
+function Qubit({ position, color, probability }: {position: [number, number, number], color: string, probability: number, phaseAngle: number}) {
     const [flash, setFlash] = useState(false);
     const meshRef = useRef<THREE.Mesh>(null);
 
@@ -121,7 +121,7 @@ const generateRandomPositions = (total: number): [number, number, number][] => {
     return positions;
 };
 
-export default function Scene({ qubitState, isEntangled, numQubits, qubitProbabilities   }: SceneProps) {
+export default function Scene({ isEntangled, numQubits, qubitProbabilities   }: SceneProps) {
     const positions = useMemo(() => {
         if (numQubits === 2) {
             return [[-2.5, 0, 0], [2.5, 0, 0]] as [number, number, number][];

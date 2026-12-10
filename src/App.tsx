@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import './App.css';
 import { Complex } from './complex';
-import { multiplyMatrixVector } from './matrix';
 import Scene from './Scene';
 import BlockSphere from './BlochSphere';  
 import { applyCNOT, initializeState, applySingleQubitGate } from './gates';
@@ -30,37 +29,6 @@ export default function App() {
   const [appMode, setAppMode] = useState<'sandbox' | 'molecule' | 'finance' | 'crypto' | 'ai'>('sandbox');
   const [gateHistory, setGateHistory] = useState<string[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
-
-  const handleApplyH = () => {
-    const val = 1/Math.sqrt(2);
-    const H_matrix = [
-      [new Complex(val, 0), new Complex(val, 0)],
-      [new Complex(val, 0), new Complex(-val, 0)]
-    ];
-    setQubitState(prev => multiplyMatrixVector(H_matrix, prev));
-    setStatustext("Применён гейт H (Суперпозиция)");
-    setGateHistory(prev => [...prev, 'h']);
-  };
-
-  const handleApplyX = () => {
-    const X_matrix = [
-      [new Complex(0, 0), new Complex(1, 0)],
-      [new Complex(1, 0), new Complex(0, 0)]
-    ];
-    setQubitState(prev => multiplyMatrixVector(X_matrix, prev));
-    setStatustext("Применён гейт X (Переворот)");
-    setGateHistory(prev => [...prev, 'x']);
-  };
-
-  const handleApplyZ = () => {
-    const Z_matrix = [
-      [new Complex(1, 0), new Complex(0, 0)],
-      [new Complex(0, 0), new Complex(-1, 0)]
-    ];
-    setQubitState(prev => multiplyMatrixVector(Z_matrix, prev));
-    setStatustext("Применён гейт Z (Сдвиг фазы)");
-    setGateHistory(prev => [...prev, 'z']);
-  };
 
   const handleApplyCNOT = () => {
     const newState = applyCNOT(multiQubitState, numQubits, 0, 1);
@@ -99,7 +67,7 @@ export default function App() {
     if (!over) return;
     const gateType = active.id as string;
     const targetQubit = over.id as string;
-    const qubitIndex = targetQubit === 'qubit-0' ? 0 : 1;
+    const qubitIndex = parseInt(targetQubit.replace('qubit-', ''));
     const val = 1/Math.sqrt(2);
     const H_matrix = [
       [new Complex(val, 0), new Complex(val, 0)],
